@@ -79,6 +79,8 @@ host.destroy
 
 ## Contributing
 
+It's easy, just fork the repository, create a feature branch, then when you are ready, create a pull request.  If you are proposing a new feature, feel free to create an issue first so we can give you feedback.
+
 ## Full Reference
 
 You can find the full documentation on [RubyDoc.info](https://rubydoc.info/gems/zerigodns).
