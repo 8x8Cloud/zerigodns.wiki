@@ -1,5 +1,6 @@
 # Official Zerigo DNS Gem
 
+> Just a draft, more to add.  None of the links work yet since the gem isn't published.
 
 Welcome to the wiki of the Official Zerigo DNS Gem.
 
