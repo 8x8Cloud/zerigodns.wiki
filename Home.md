@@ -84,4 +84,4 @@ It's easy, just fork the repository, create a feature branch, then when you are 
 
 ## Full Reference
 
-You can find the full documentation on [RubyDoc.info](https://rubydoc.info/gems/zerigodns).
+You can find the full documentation on [RubyDoc.info](http://www.rubydoc.info/gems/zerigodns).
