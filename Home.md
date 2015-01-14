@@ -1,5 +1,6 @@
 # Official Zerigo DNS Gem
 
+
 Welcome to the wiki of the Official Zerigo DNS Gem.
 
 
@@ -7,19 +8,74 @@ Welcome to the wiki of the Official Zerigo DNS Gem.
 
 ### Configuring the gem
 
+In your gemfile, put:
+
+```
+gem 'zerigodns', version: '~> 1.0.0'
+
+Before you use the REST API, you will need to initialize it with your API key and e-mail address:
+
+```ruby
+require 'zerigodns'
+
+ZerigoDNS.configure do |config|
+  config.user = 'you@email.com'
+  config.api_key = 'yourtokengoeshere'
+end
+```
+
 ## Basic Operations
 
 ### Creating a zone
 
+```ruby
+domain = ZerigoDNS::Zone.create(domain: 'yourdomain.com', ns_type: 'pri_sec')
+```
+
 ### Deleting a zone
+
+```ruby
+domain.destroy
+```
 
 ### Creating a host record
 
+Assuming `domain` is a zone
+
+```ruby
+host = ZerigoDNS::Host.create(zone_id: domain.id, hostname: 'www', host_type: 'A', ttl: 86400, data: '10.10.10.10')
+```
+
 ### Updating a host record
+
+#### Using `update_or_create`
+
+Assuming `host` is a host record.
+
+```ruby
+#                                      hostname type ttl     data
+described_class.update_or_create(domain, 'www', 'A', 86400, '10.10.10.10')
+```
+
+The host record updated will be the first host record found by its fully qualified domain name
+
+### Finding a host record
+
+##### Using `Host.find_all_by_hostname`
+
+Assuming `domain` is a zone
+
+```ruby
+@hosts = Host.find_all_by_hostname(domain, 'www')
+```
+
+You can then search through `@hosts` to find the desired host record.
 
 ### Deleting a host record
 
-## Caveats
+```ruby
+host.destroy
+```
 
 ## Contributing
 
