@@ -13,6 +13,7 @@ In your gemfile, put:
 
 ```
 gem 'zerigodns', version: '~> 1.0.0'
+```
 
 Before you use the REST API, you will need to initialize it with your API key and e-mail address:
 
@@ -38,6 +39,8 @@ domain = ZerigoDNS::Zone.create(domain: 'yourdomain.com', ns_type: 'pri_sec')
 ```ruby
 domain.destroy
 ```
+
+> _Dragos: I believe we should also say that deleting can be done through `ZerigoDNS::Zone.destroy(domain_id)`_
 
 ### Creating a host record
 
@@ -77,6 +80,8 @@ You can then search through `@hosts` to find the desired host record.
 ```ruby
 host.destroy
 ```
+
+> _Dragos: Same as the domain, I believe we should also say that deleting can be done through `ZerigoDNS::Host.destroy(domain_id)`_
 
 ## Contributing
 
