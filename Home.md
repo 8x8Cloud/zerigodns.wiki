@@ -1,7 +1,5 @@
 # Official Zerigo DNS Gem
 
-> Just a draft, more to add.  None of the links work yet since the gem isn't published.
-
 Welcome to the wiki of the Official Zerigo DNS Gem.
 
 
@@ -15,7 +13,7 @@ In your gemfile, put:
 gem 'zerigodns', version: '~> 1.0.0'
 ```
 
-Before you use the REST API, you will need to initialize it with your API key and e-mail address:
+Before using the gem, you will need to configure it with your account's e-mail address and API key:
 
 ```ruby
 require 'zerigodns'
@@ -40,7 +38,10 @@ domain = ZerigoDNS::Zone.create(domain: 'yourdomain.com', ns_type: 'pri_sec')
 domain.destroy
 ```
 
-> _Dragos: I believe we should also say that deleting can be done through `ZerigoDNS::Zone.destroy(domain_id)`_
+Additionally, you can delete a zone by `id`:
+```ruby
+ZerigoDNS::Zone.destroy(zone_id)
+```
 
 ### Creating a host record
 
@@ -60,8 +61,18 @@ Assuming `host` is a host record.
 #                                      hostname type ttl     data
 described_class.update_or_create(domain, 'www', 'A', 86400, '10.10.10.10')
 ```
+*caveat:*  The host record updated will be the first host record found by its fully qualified domain name.  If multiple records exist, only one will be updated.
 
-The host record updated will be the first host record found by its fully qualified domain name
+#### Handling multiple host records with the same hostname
+
+If you have mulitple host records with the same hostname, you can narrow them down by locating a specific record by IP address.
+
+```ruby
+hosts = Host.find_all_by_hostname(zone, 'www')
+host = hosts.detect{|h| h.data == '10.10.10.10'}
+host.data = '10.10.10.11'
+host.save
+```
 
 ### Finding a host record
 
@@ -80,8 +91,37 @@ You can then search through `@hosts` to find the desired host record.
 ```ruby
 host.destroy
 ```
+Also, you can delete a host by id:
 
-> _Dragos: Same as the domain, I believe we should also say that deleting can be done through `ZerigoDNS::Host.destroy(domain_id)`_
+```ruby
+ZerigoDNS::Host.destroy(host_id)
+```
+
+## Using Zone Templates
+
+You can use zone templates to manage similar configurations on different domains.
+
+### Creating a Zone Template
+
+```ruby
+template = ZerigoDNS::ZoneTemplate.create(custom_ns: false, default_ttl: 900, ns_type: 'pri_sec', name: 'my-template')
+```
+
+### Creating a Host Template
+
+This will create an `ALIAS` record which points to the domain's `www` record.  Any `@` symbol in the data will be replaced with the actual domain name.
+
+```ruby
+host_template = template.create_host_template(data: 'www.@', hostname: nil, host_type: 'ALIAS')
+```
+
+### Creating a domain from a zone template
+
+```ruby
+zone = template.create_zone(domain: 'mydomain.com')
+```
+
+This will create a zone which will automatically sync with changes to the zone template.
 
 ## Contributing
 
