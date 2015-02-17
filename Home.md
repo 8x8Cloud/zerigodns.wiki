@@ -2,6 +2,16 @@
 
 Welcome to the wiki of the Official Zerigo DNS Gem.
 
+## Changes from 1.0.0
+
+You can no longer use `password` in the configuration to set the API key.
+
+`ActiveResource` is no longer used; these things have changed:
+
+* `#find(:all, ...)` becomes `#all(...)`
+* `#save` becomes `#update(field: "new_value")`.
+* Any status code not 200-299 or 302 will raise an exception (e.g. `422` errors returned by posting bad data or `404` errors).
+* `update`/`destroy` methods called on the class return a `Faraday::Response`, and will throw exceptions when the operation fails.
 
 ## Getting Started
 
@@ -10,7 +20,7 @@ Welcome to the wiki of the Official Zerigo DNS Gem.
 In your gemfile, put:
 
 ```
-gem 'zerigodns', version: '~> 1.0.0'
+gem 'zerigodns', version: '~> 1.1.0'
 ```
 
 Before using the gem, you will need to configure it with your account's e-mail address and API key:
@@ -59,7 +69,7 @@ Assuming `host` is a host record.
 
 ```ruby
 #                                      hostname type ttl     data
-described_class.update_or_create(domain, 'www', 'A', 86400, '10.10.10.10')
+Host.update_or_create(domain, 'www', 'A', 86400, '10.10.10.10')
 ```
 *caveat:*  The host record updated will be the first host record found by its fully qualified domain name.  If multiple records exist, only one will be updated.
 
@@ -70,8 +80,7 @@ If you have mulitple host records with the same hostname, you can narrow them do
 ```ruby
 hosts = Host.find_all_by_hostname(zone, 'www')
 host = hosts.detect{|h| h.data == '10.10.10.10'}
-host.data = '10.10.10.11'
-host.save
+host.update data: '10.10.10.11'
 ```
 
 ### Finding a host record
